@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منشئ الاستمارات الذكي - النسخة المستقرة</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f1f3f6; padding: 20px; }
+        .sidebar-tools { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .workspace { position: relative; display: inline-block; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,0.1); border-radius: 8px; }
+        #form-preview { max-width: 850px; display: block; height: auto; }
+        .overlay-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; }
+        
+        /* منع التمدد العشوائي نهائياً باستخدام max-width */
+        .interactive-box, .grid-container {
+            position: absolute;
+            box-sizing: border-box;
+            max-width: 100% !important;
+        }
+
+        .interactive-box {
+            border: 2px dashed #3498db;
+            background: rgba(52, 152, 219, 0.1);
+        }
+        .interactive-box input {
+            width: 100%; height: 100%; border: none; background: transparent;
+            text-align: center; font-weight: bold; font-size: 16px; outline: none;
+        }
+
+        .grid-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            border: 2px solid #e67e22;
+            background: rgba(230, 126, 34, 0.08);
+        }
+        .grid-unit {
+            border-right: 1px solid #e67e22;
+            text-align: center; 
+            font-weight: bold; 
+            font-size: 16px;
+            background: #fff; 
+            outline: none;
+            box-sizing: border-box;
+            height: 100%;
+        }
+        .grid-unit:last-child { border-right: none; }
+
+        .drag-handle {
+            position: absolute; top: -18px; left: 0; width: 100%; height: 18px;
+            background: #bdc3c7; cursor: move; font-size: 10px; text-align: center;
+            line-height: 18px; color: #fff; font-weight: bold; user-select: none;
+            z-index: 100; border-radius: 4px 4px 0 0;
+        }
+        .interactive-box:hover .drag-handle { background: #3498db; }
+        .grid-container:hover .drag-handle { background: #e67e22; }
+
+        .delete-btn {
+            position: absolute; top: -25px; right: -10px; background: #e74c3c;
+            color: white; border-radius: 50%; width: 18px; height: 18px;
+            font-size: 11px; text-align: center; line-height: 18px;
+            cursor: pointer; display: none; font-weight: bold; z-index: 101;
+        }
+        .interactive-box:hover .delete-btn, .grid-container:hover .delete-btn { display: block; }
+
+        /* وضع المعاينة النظيف */
+        .preview-mode .sidebar-tools { display: none !important; }
+        .preview-mode .col-md-3 { display: none !important; }
+        .preview-mode .col-md-9 { width: 100% !important; }
+        .preview-mode .interactive-box, .preview-mode .grid-container { border: none !important; background: transparent !important; }
+        .preview-mode .grid-unit { border: none !important; background: transparent !important; }
+        .preview-mode .drag-handle, .preview-mode .delete-btn { display: none !important; }
+        .preview-mode #exit-preview-btn { display: block !important; }
+
+        #exit-preview-btn { position: fixed; top: 20px; left: 20px; z-index: 9999; display: none; }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: none; padding: 0; }
+            .interactive-box, .grid-container, .grid-unit { border: none !important; background: transparent !important; }
+            .drag-handle, .delete-btn, #exit-preview-btn { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<button id="exit-preview-btn" class="btn btn-danger btn-sm no-print" onclick="togglePreviewMode(false)">🔙 إنهاء المعاينة والعودة للتعديل</button>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 no-print">
+            <div class="sidebar-tools">
+                <h5 class="fw-bold text-primary mb-3">🛠️ لوحة التحكم المستقرة</h5>
+                
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">1. رفع صورة الاستمارة:</label>
+                    <input type="file" id="image-loader" class="form-control form-control-sm" accept="image/*">
+                </div>
+                <hr>
+                
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">2. نوع الحقل المتولد:</label>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="toolType" id="toolText" value="text" checked>
+                        <label class="form-check-label small" for="toolText">✍️ حقل نص عادي</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="toolType" id="toolGrid" value="grid">
+                        <label class="form-check-label small" for="toolGrid">🔢 شبكة أرقام / مربع مفرد</label>
+                    </div>
+                    
+                    <div id="grid-config" style="display: none;" class="mt-2 p-2 bg-light border rounded">
+                        <label class="small text-muted fw-bold">تخصيص أبعاد الخانات:</label>
+                        <input type="number" id="grid-count" class="form-control form-control-sm mb-2" value="14" placeholder="عدد الخانات">
+                        
+                        <label class="small text-muted" style="font-size: 11px;">↔️ عرض المربع الواحد (Width):</label>
+                        <input type="range" id="grid-width-slider" class="form-range mb-2" min="20" max="60" value="30">
+
+                        <label class="small text-muted" style="font-size: 11px;">↕️ ارتفاع المربع الواحد (Height):</label>
+                        <input type="range" id="grid-height-slider" class="form-range mb-2" min="20" max="60" value="35">
+
+                        <label class="small text-muted" style="font-size: 11px;">↔️ تباعد المسافات (Gap):</label>
+                        <input type="range" id="grid-spacing" class="form-range" min="0" max="10" value="0">
+                    </div>
+                </div>
+
+                <hr>
+                <button onclick="togglePreviewMode(true)" class="btn btn-primary w-100 btn-sm mb-2">👁️ معاينة الاستمارة الجاهزة</button>
+                <button onclick="window.print()" class="btn btn-dark w-100 btn-sm">🖨️ إرسال لأمر الطباعة</button>
+            </div>
+        </div>
+
+        <div class="col-md-9 text-center">
+            <div class="workspace" id="workspace-area">
+                <img id="form-preview" src="https://i.ibb.co/VWV3gYgP/image-ceec1a.jpg" alt="Form">
+                <div class="overlay-layer" id="interaction-layer"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script async src="https://docs.opencv.org/4.5.4/opencv.js" id="opencv-js"></script>
+
+<script>
+    const interactionLayer = document.getElementById('interaction-layer');
+    const formPreview = document.getElementById('form-preview');
+    const gridConfig = document.getElementById('grid-config');
+    const gridSpacingSlider = document.getElementById('grid-spacing');
+    const gridWidthSlider = document.getElementById('grid-width-slider');
+    const gridHeightSlider = document.getElementById('grid-height-slider');
+    let cvReady = false;
+
+    document.getElementById('opencv-js').onload = function() { cvReady = true; };
+
+    document.getElementsByName('toolType').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            gridConfig.style.display = e.target.value === 'grid' ? 'block' : 'none';
+        });
+    });
+
+    // تحديثات آمنة تمنع التمدد اللانهائي
+    gridSpacingSlider.addEventListener('input', (e) => {
+        document.querySelectorAll('.grid-unit').forEach(unit => { unit.style.marginRight = e.target.value + 'px'; });
+    });
+
+    function updateGridDimensions() {
+        const uWidth = parseInt(gridWidthSlider.value);
+        const uHeight = parseInt(gridHeightSlider.value);
+        const gap = parseInt(gridSpacingSlider.value);
+
+        document.querySelectorAll('.grid-container').forEach(container => {
+            const units = container.querySelectorAll('.grid-unit');
+            container.style.height = uHeight + 'px';
+            units.forEach(unit => {
+                unit.style.width = uWidth + 'px';
+                unit.style.height = uHeight + 'px';
+            });
+            container.style.width = ((uWidth + gap) * units.length) + 'px';
+        });
+    }
+
+    gridWidthSlider.addEventListener('input', updateGridDimensions);
+    gridHeightSlider.addEventListener('input', updateGridDimensions);
+
+    document.getElementById('image-loader').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) { formPreview.src = event.target.result; };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    interactionLayer.addEventListener('click', function(e) {
+        if (e.target.classList.contains('delete-btn') || e.target.classList.contains('drag-handle') || e.target.tagName === 'INPUT') return;
+
+        const rect = interactionLayer.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const clickY = e.clientY - rect.top;
+        
+        const selectedTool = document.querySelector('input[name="toolType"]:checked').value;
+
+        if (selectedTool === 'text') {
+            createTextBox(clickX, clickY, 160, 35);
+        } else if (selectedTool === 'grid') {
+            const count = parseInt(document.getElementById('grid-count').value) || 14;
+            if (cvReady && count > 1) { findNearestGridCoordinates(clickX, clickY); } 
+            else { 
+                createGridBox(clickX, clickY, count * parseInt(gridWidthSlider.value), parseInt(gridHeightSlider.value), count); 
+            }
+        }
+    });
+
+    // فلترة حواف الصور الذكية لمنع التداخل مع النصوص المطبوعة
+    function findNearestGridCoordinates(clickX, clickY) {
+        const scaleX = formPreview.naturalWidth / formPreview.clientWidth;
+        const scaleY = formPreview.naturalHeight / formPreview.clientHeight;
+        
+        let src = cv.imread(formPreview);
+        let gray = new cv.Mat(); let thresh = new cv.Mat(); let contours = new cv.MatVector(); let hierarchy = new cv.Mat();
+
+        cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY, 0);
+        cv.adaptiveThreshold(gray, thresh, 255, cv.ADAPTIVE_THRESH_GAUSSIAN_C, cv.THRESH_BINARY_INV, 11, 2);
+        cv.findContours(thresh, contours, hierarchy, cv.RETR_TREE, cv.CHAIN_APPROX_SIMPLE);
+
+        let targetX = clickX * scaleX; let targetY = clickY * scaleY;
+        let bestMatch = null; let minDistance = 150;
+
+        for (let i = 0; i < contours.size(); ++i) {
+            let cnt = contours.get(i); let r = cv.boundingRect(cnt);
+            // تصفية أمنة: تجاهل المساحات الصغيرة جداً التي تمثل الكلمات والحروف المطبوعة
+            if (r.width > 140 && r.height > 20 && r.height < 50) {
+                let dist = Math.sqrt(Math.pow(r.x - targetX, 2) + Math.pow(r.y - targetY, 2));
+                if (dist < minDistance) { minDistance = dist; bestMatch = r; }
+            }
+        }
+
+        const count = parseInt(document.getElementById('grid-count').value) || 14;
+        if (bestMatch) {
+            createGridBox(bestMatch.x / scaleX, bestMatch.y / scaleY, bestMatch.width / scaleX, bestMatch.height / scaleY, count);
+        } else {
+            createGridBox(clickX, clickY, count * parseInt(gridWidthSlider.value), parseInt(gridHeightSlider.value), count);
+        }
+
+        src.delete(); gray.delete(); thresh.delete(); contours.delete(); hierarchy.delete();
+    }
+
+    function createTextBox(x, y, w, h) {
+        const box = document.createElement('div');
+        box.className = 'interactive-box';
+        box.style.left = x + 'px'; box.style.top = y + 'px';
+        box.style.width = w + 'px'; box.style.height = h + 'px';
+        
+        box.innerHTML = `
+            <div class="drag-handle">☩ اسحبي</div>
+            <span class="delete-btn" onclick="this.parentElement.remove()">X</span>
+            <input type="text" placeholder="اكتب هنا...">
+        `;
+        makeElementDraggable(box);
+        interactionLayer.appendChild(box);
+    }
+
+    function createGridBox(x, y, w, h, count) {
+        const container = document.createElement('div');
+        container.className = 'grid-container';
+        container.style.left = x + 'px'; container.style.top = y + 'px';
+        
+        const uWidth = parseInt(gridWidthSlider.value);
+        const uHeight = parseInt(gridHeightSlider.value);
+        const gap = parseInt(gridSpacingSlider.value);
+
+        container.style.width = ((uWidth + gap) * count) + 'px';
+        container.style.height = uHeight + 'px';
+
+        let gridHTML = `
+            <div class="drag-handle">☩ اسحبي من هنا</div>
+            <span class="delete-btn" onclick="this.parentElement.remove()">X</span>
+        `;
+        
+        for (let i = 0; i < count; i++) {
+            gridHTML += `<input type="text" class="grid-unit" maxLength="1" style="width: ${uWidth}px; height: ${uHeight}px; margin-right: ${gap}px;">`;
+        }
+        container.innerHTML = gridHTML;
+
+        const inputs = container.querySelectorAll('.grid-unit');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', () => {
+                if (input.value.length === 1 && inputs[index + 1]) inputs[index + 1].focus();
+            });
+            input.addEventListener('mousedown', (e) => { e.stopPropagation(); });
+        });
+
+        makeElementDraggable(container);
+        interactionLayer.appendChild(container);
+    }
+
+    function makeElementDraggable(elmnt) {
+        let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+        const handle = elmnt.querySelector('.drag-handle');
+        handle.onmousedown = dragMouseDown;
+
+        function dragMouseDown(e) {
+            e.preventDefault();
+            pos3 = e.clientX; pos4 = e.clientY;
+            document.onmouseup = closeDragElement;
+            document.onmousemove = elementDrag;
+        }
+
+        function elementDrag(e) {
+            e.preventDefault();
+            pos1 = pos3 - e.clientX; pos2 = pos4 - e.clientY;
+            pos3 = e.clientX; pos4 = e.clientY;
+            elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+            elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+        }
+
+        function closeDragElement() { document.onmouseup = null; document.onmousemove = null; }
+    }
+
+    function togglePreviewMode(isPreview) {
+        if (isPreview) { document.body.classList.add('preview-mode'); } 
+        else { document.body.classList.remove('preview-mode'); }
+    }
+</script>
+
+</body>
+</html>
