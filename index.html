@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;0,700&family=Great+Vibes&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Premium Icons -->
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -35,7 +35,7 @@
             scroll-behavior: smooth;
         }
 
-        /* --- INCREASED REAL OCEAN WAVE MOTION --- */
+        /* --- CINEMATIC OCEAN WAVE MOTION --- */
         .cinematic-bg {
             position: fixed;
             top: -10%;
@@ -51,8 +51,8 @@
 
         @keyframes intenseOceanWave {
             0% { transform: scale(1) translate(0, 0) rotate(0deg); }
-            33% { transform: scale(1.06) translate(-15px, 12px) rotate(0.8deg); }
-            66% { transform: scale(1.03) translate(10px, -8px) rotate(-0.4deg); }
+            33% { transform: scale(1.04) translate(-10px, 8px) rotate(0.5deg); }
+            66% { transform: scale(1.02) translate(8px, -5px) rotate(-0.3deg); }
             100% { transform: scale(1) translate(0, 0) rotate(0deg); }
         }
 
@@ -63,7 +63,7 @@
             width: 100vw;
             height: 100vh;
             z-index: -3;
-            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.02), rgba(58, 134, 200, 0.12));
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.02), rgba(58, 134, 200, 0.1));
             pointer-events: none;
         }
 
@@ -99,7 +99,7 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.15);
         }
 
-        /* --- INTRO OVERLAY --- */
+        /* --- INTRO SCREEN --- */
         #intro-overlay {
             position: fixed;
             top: 0;
@@ -178,30 +178,19 @@
 
         .frameless-container {
             width: 100%;
-            max-width: 750px;
+            max-width: 800px;
             text-align: center;
             position: relative;
-            padding: 20px;
+            padding: 40px 20px;
         }
 
-        /* --- FIXED CLEAN VECTOR SEASHELLS (رموز ذهبية راقية مدمجة على الرمل بدلاً من الصور الخارجية) --- */
-        .sand-seashell {
-            position: absolute;
-            color: rgba(231, 210, 180, 0.85);
-            font-size: 2.5rem;
-            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));
-            animation: floatDeco 6s infinite ease-in-out;
-            pointer-events: none;
-        }
-        .ssh-1 { top: -20px; left: 8%; animation-delay: 0s; }
-        .ssh-2 { top: -30px; right: 8%; animation-delay: 1.5s; }
-        .ssh-3 { bottom: -20px; left: 4%; animation-delay: 2.5s; }
-        .ssh-4 { bottom: -20px; right: 4%; animation-delay: 3.5s; }
-
-        /* --- TYPOGRAPHY & TYPEWRITER CONTAINERS --- */
+        /* --- TYPEWRITER SYSTEM STYLING --- */
         .title-names-container {
-            min-height: 110px; /* يحافظ على الثبات أثناء الكتابة */
-            margin-bottom: 10px;
+            min-height: 115px; 
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
         
         .title-names {
@@ -216,36 +205,19 @@
             font-family: 'Cormorant Garamond', serif;
             letter-spacing: 7px;
             text-transform: uppercase;
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: var(--deep-sea);
             margin-bottom: 25px;
             text-shadow: var(--text-shadow-light);
         }
 
-        h3.section-heading {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.8rem;
-            font-weight: 300;
-            letter-spacing: 4px;
-            color: var(--deep-sea);
-            margin-bottom: 35px;
-            text-shadow: var(--text-shadow-light);
-        }
-
-        .section-desc {
-            font-size: 1.35rem;
-            line-height: 1.7;
-            text-shadow: var(--text-shadow-light);
-            margin-bottom: 20px;
-        }
-
-        /* المظهر السينمائي الجديد للجملة المتصلة بالتأثير */
         .typewriter-wrapper {
-            min-height: 40px;
-            margin-top: 15px;
+            min-height: 50px;
+            margin-top: 10px;
             margin-bottom: 35px;
         }
+        
         .typewriter-text {
             font-style: italic;
             font-size: 1.5rem;
@@ -256,14 +228,13 @@
             display: inline-block;
         }
 
-        /* مؤشر الكتابة الوامض */
         .blinking-cursor {
             font-weight: 300;
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: var(--ocean-blue);
             animation: blink 0.8s infinite;
             vertical-align: middle;
-            margin-left: 2px;
+            margin-left: 3px;
         }
 
         @keyframes blink {
@@ -280,7 +251,7 @@
         }
 
         .countdown-item {
-            background: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.55);
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
             border: 1px solid rgba(255, 255, 255, 0.6);
@@ -306,6 +277,23 @@
         }
 
         /* --- TIMELINE --- */
+        h3.section-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: var(--deep-sea);
+            margin-bottom: 35px;
+            text-shadow: var(--text-shadow-light);
+        }
+
+        .section-desc {
+            font-size: 1.35rem;
+            line-height: 1.7;
+            text-shadow: var(--text-shadow-light);
+            margin-bottom: 20px;
+        }
+
         .timeline {
             position: relative;
             max-width: 550px;
@@ -346,7 +334,7 @@
             margin-bottom: 6px;
         }
 
-        /* --- PHOTO ALBUM GALLERY --- */
+        /* --- GALLERY --- */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -378,7 +366,52 @@
         }
         .gallery-item:hover img { transform: scale(1.08); }
 
-        /* --- SACRED CLOSING SECTION --- */
+        /* --- VENUE MAP CARD BUTTON --- */
+        .map-card-link {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            max-width: 550px;
+            margin: 0 auto;
+            height: 220px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px dashed rgba(15, 43, 70, 0.25);
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--deep-sea);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+        }
+
+        .map-card-link:hover {
+            background: rgba(255, 255, 255, 0.85);
+            border-color: var(--ocean-blue);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(15, 43, 70, 0.15);
+        }
+
+        .map-card-link i {
+            font-size: 3.5rem;
+            color: var(--ocean-blue);
+            animation: mapBounce 2s infinite ease-in-out;
+        }
+
+        .map-card-link span {
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        @keyframes mapBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* --- CLOSING BLESSINGS --- */
         .blessings-wrapper {
             font-family: 'Amiri', serif;
             direction: rtl;
@@ -400,7 +433,47 @@
             color: #123354;
             text-shadow: var(--text-shadow-light);
             font-weight: bold;
+            margin-bottom: 30px;
         }
+
+        /* --- CLOSING HEARTS --- */
+        .closing-hearts-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            height: 80px;
+            position: relative;
+        }
+
+        .interlocking-heart {
+            font-size: 4rem;
+            color: var(--deep-sea);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            position: absolute;
+            animation: lovePulse 2s infinite ease-in-out;
+        }
+
+        .heart-left {
+            transform: translateX(-22px) rotate(-15deg);
+            animation-delay: 0s;
+            opacity: 0.85;
+        }
+
+        .heart-right {
+            transform: translateX(22px) rotate(15deg);
+            color: var(--ocean-blue);
+            animation-delay: 0.3s;
+            opacity: 0.9;
+        }
+
+        @keyframes lovePulse {
+            0%, 100% { transform: scale(1) translate(var(--tw-translate-x, 0), 0) rotate(var(--tw-rotate, 0)); }
+            50% { transform: scale(1.12) translate(var(--tw-translate-x, 0), -5px) rotate(var(--tw-rotate, 0)); }
+        }
+
+        .heart-left { --tw-translate-x: -22px; --tw-rotate: -15deg; }
+        .heart-right { --tw-translate-x: 22px; --tw-rotate: 15deg; }
 
         /* Animations */
         @keyframes heartPulse {
@@ -409,22 +482,19 @@
             100% { transform: scale(1); opacity: 0.9; }
         }
 
-        @keyframes floatDeco {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-6px) rotate(3deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
-        }
-
         @media (max-width: 768px) {
             .title-names { font-size: 4.2rem; }
-            .title-names-container { min-height: 80px; }
+            .title-names-container { min-height: 85px; }
             .timeline::after { left: 15px; }
             .timeline-event { width: 100%; text-align: left; padding-left: 35px; }
             .timeline-event.right { left: 0; }
             .timeline-event::after, .timeline-event.right::after { left: 6px; }
             .gallery-grid { grid-template-columns: repeat(2, 1fr); }
             .doaa-text { font-size: 1.8rem; }
-            .sand-seashell { font-size: 1.8rem; }
+            .map-card-link { height: 180px; }
+            .map-card-link i { font-size: 2.8rem; }
+            .map-card-link span { font-size: 1.15rem; }
+            .interlocking-heart { font-size: 3.2rem; }
         }
     </style>
 </head>
@@ -433,15 +503,15 @@
     <!-- Background Music -->
     <audio id="bg-music" loop src="./ElevenLabs_Steady_sea_waves_rolling_over_a_rocky_coastline_during_a_calm_afternoon.mp3"></audio>
 
-    <!-- Canvas For Animated Sea Foam and Swimming Fish -->
+    <!-- Canvas for Floating Ocean Elements -->
     <canvas id="canvas-overlay"></canvas>
 
-    <!-- Mute/Unmute Toggle -->
+    <!-- Music Switch -->
     <div class="audio-control" onclick="toggleMuteState()">
         <i id="audio-icon" class="fa-solid fa-volume-xmark"></i>
     </div>
 
-    <!-- 1. BEACH INTRO SCREEN -->
+    <!-- 1. INTRO SCREEN -->
     <div id="intro-overlay" onclick="enterBeachWebsite()">
         <div class="intro-icons-wrapper">
             <i class="fa-solid fa-water"></i>
@@ -451,23 +521,18 @@
         <div class="shell-instruction">Tap to Open Invitation</div>
     </div>
 
-    <!-- 2. REAL FIXED OCEAN BACKGROUND -->
+    <!-- 2. CINEMATIC BACKGROUND -->
     <div class="cinematic-bg"></div>
     <div class="water-overlay"></div>
 
-    <!-- MAIN WEBSITE CONTENT -->
+    <!-- MAIN APP STRUCTURE -->
     <div class="main-content" id="main-web-wrapper">
         
         <!-- HERO SECTION -->
         <section id="hero">
             <div class="frameless-container">
-                <!-- قواقع فيكتور ذهبية ناعمة منثورة على الرمل مدمجة بالكود بدون صور خارجية سئية -->
-                <i class="fa-solid fa-shuttle-space sand-seashell ssh-1" style="transform: rotate(45deg);"></i>
-                <i class="fa-solid fa-shuttle-space sand-seashell ssh-2" style="transform: rotate(-30deg);"></i>
-
                 <div class="subtitle">The Katb Ketab Ceremony</div>
                 
-                <!-- الأنيميشن المطور: كتابة الأسماء أولاً ثم الجملة التابعة لها بسلاسة -->
                 <div class="title-names-container">
                     <h1 id="typewriter-names" class="title-names"></h1>
                     <span id="cursor-names" class="blinking-cursor">|</span>
@@ -492,7 +557,6 @@
         <!-- TIMELINE SECTION -->
         <section id="story">
             <div class="frameless-container scroll-reveal">
-                <i class="fa-solid fa-shuttle-space sand-seashell ssh-3"></i>
                 <h3 class="section-heading">Our Shoreline Chapter</h3>
                 <div class="timeline">
                     <div class="timeline-event">
@@ -511,7 +575,7 @@
             </div>
         </section>
 
-        <!-- ALBUM GALLERY SECTION -->
+        <!-- PHOTO GALLERY SECTION -->
         <section id="gallery">
             <div class="frameless-container scroll-reveal">
                 <h3 class="section-heading">Our Ocean Gallery</h3>
@@ -531,10 +595,9 @@
             </div>
         </section>
 
-        <!-- VENUE SECTION -->
+        <!-- VENUE LOCATION SECTION -->
         <section id="venue">
             <div class="frameless-container scroll-reveal">
-                <i class="fa-solid fa-shuttle-space sand-seashell ssh-4" style="transform: rotate(90deg);"></i>
                 <h3 class="section-heading">The Celebration</h3>
                 <p style="font-size: 1.6rem; font-weight: 700; margin-bottom: 5px; text-shadow: var(--text-shadow-light);">Friday, October 16, 2026</p>
                 <p style="letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; margin-bottom: 30px; font-weight:700; text-shadow: var(--text-shadow-light);">At 4:30 in the afternoon</p>
@@ -544,13 +607,15 @@
                     The Grand Beachfront Sanctuary Resort
                 </p>
                 
-                <div style="border-radius: 20px; overflow: hidden; height: 250px; border: 2px solid rgba(255,255,255,0.6); max-width:550px; margin:0 auto; box-shadow:0 10px 30px rgba(0,0,0,0.15);">
-                    <iframe src="https://maps.google.com/maps?q=beachfront%20luxury%20resort&t=&z=14&ie=UTF-8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-                </div>
+                <!-- الكارت التفاعلي البديل والأكثر استقراراً للخريطة -->
+                <a href="https://maps.google.com" target="_blank" class="map-card-link">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Google Maps 📍</span>
+                </a>
             </div>
         </section>
 
-        <!-- SACRED CLOSING SECTION (DOAA) -->
+        <!-- ISLAMIC CLOSING DOAA SECTION -->
         <section id="blessings">
             <div class="frameless-container scroll-reveal blessings-wrapper">
                 <h3 class="section-heading" style="font-family: 'Amiri', serif; letter-spacing: 0px; margin-bottom: 20px;">دعاء ومحبة</h3>
@@ -562,30 +627,39 @@
                 <p class="welcome-note">
                     تكتمل فرحتنا وتزداد الدنيا بهجةً بحضوركم العطر لشركاء العمر.. نتشرف بكم دائماً ✨
                 </p>
+
+                <div class="closing-hearts-container">
+                    <i class="fa-solid fa-heart interlocking-heart heart-left"></i>
+                    <i class="fa-solid fa-heart interlocking-heart heart-right"></i>
+                </div>
+
             </div>
         </section>
 
     </div>
 
     <script>
-        // --- MULTI-STAGE CONNECTED TYPEWRITER SYSTEM ---
+        // --- TWO-STAGE SEQUENTIAL TYPEWRITER LOGIC ---
         const targetNames = "Youssef & Jasmine";
         const targetPhrase = "Two hearts unified by the cosmic ocean breeze... Witness our sacred signature next to the shore.";
         
         let nameCharIndex = 0;
         let phraseCharIndex = 0;
 
+        function startTypewriterSequence() {
+            typeNames();
+        }
+
         function typeNames() {
             const namesContainer = document.getElementById("typewriter-names");
             if (nameCharIndex < targetNames.length) {
                 namesContainer.innerHTML += targetNames.charAt(nameCharIndex);
                 nameCharIndex++;
-                setTimeout(typeNames, 90); // سرعة كتابة الاسم فخمة وواضحة
+                setTimeout(typeNames, 100); 
             } else {
-                // عند الانتهاء، يتم إخفاء مؤشر الأسماء وإظهار مؤشر الجملة والبدء بكتابتها
                 document.getElementById("cursor-names").style.display = "none";
                 document.getElementById("cursor-phrase").style.display = "inline-block";
-                setTimeout(typePhrase, 600); 
+                setTimeout(typePhrase, 500); 
             }
         }
 
@@ -594,11 +668,11 @@
             if (phraseCharIndex < targetPhrase.length) {
                 phraseContainer.innerHTML += targetPhrase.charAt(phraseCharIndex);
                 phraseCharIndex++;
-                setTimeout(typePhrase, 50); // سرعة انسيابية للجملة السفلية
+                setTimeout(typePhrase, 50); 
             }
         }
 
-        // COUNTDOWN CALCULATION
+        // COUNTDOWN TIMER SYSTEM
         const targetTimelineDate = new Date("Oct 16, 2026 16:30:00").getTime();
         function runCountdownCalculations() {
             const now = new Date().getTime();
@@ -612,7 +686,7 @@
         }
         setInterval(runCountdownCalculations, 1000);
 
-        // ENTER WEBSITE FROM INTRO OVERLAY
+        // ACTIVATE WEBSITE FROM INTRO SCREEN
         function enterBeachWebsite() {
             const overlay = document.getElementById('intro-overlay');
             const wrapper = document.getElementById('main-web-wrapper');
@@ -626,8 +700,7 @@
                 document.getElementById('audio-icon').className = "fa-solid fa-volume-high";
             }).catch(() => {});
             
-            // بدء كتابة الأسماء ثم العبارة بالتتابع
-            typeNames();
+            startTypewriterSequence();
         }
 
         // SCROLL REVEAL EFFECT
@@ -643,7 +716,7 @@
         window.addEventListener('scroll', checkScroll);
         window.addEventListener('load', checkScroll);
 
-        // AUDIO CONTROL
+        // MUSIC PLAYBACK CONTROL
         function toggleMuteState() {
             const track = document.getElementById('bg-music');
             const icon = document.getElementById('audio-icon');
@@ -656,7 +729,7 @@
             }
         }
 
-        // --- DYNAMIC FISH SYSTEM ---
+        // --- INTERACTIVE OCEAN ANIMATION (FISH & BUBBLES) ---
         const canvas = document.getElementById('canvas-overlay');
         const ctx = canvas.getContext('2d');
         let elementsArray = [];
@@ -669,20 +742,20 @@
         resize();
 
         const fishColors = [
-            'rgba(255, 140, 0, 0.55)', 
-            'rgba(255, 99, 71, 0.55)',  
-            'rgba(0, 191, 255, 0.48)', 
-            'rgba(255, 215, 0, 0.6)'    
+            'rgba(240, 165, 110, 0.5)', 
+            'rgba(231, 210, 180, 0.6)',  
+            'rgba(90, 160, 210, 0.45)', 
+            'rgba(255, 235, 190, 0.55)'    
         ];
 
         function initElements() {
-            for(let i = 0; i < 18; i++) {
+            for(let i = 0; i < 15; i++) {
                 elementsArray.push({
                     type: 'fish',
                     x: Math.random() * canvas.width,
                     y: Math.random() * canvas.height,
-                    speed: Math.random() * 0.7 + 0.35,
-                    size: Math.random() * 11 + 6,
+                    speed: Math.random() * 0.5 + 0.3,
+                    size: Math.random() * 10 + 6,
                     angle: Math.random() * Math.PI * 2,
                     color: fishColors[Math.floor(Math.random() * fishColors.length)],
                     tailOscillation: Math.random() * 10
@@ -693,14 +766,14 @@
         function drawElements() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             
-            if(Math.random() < 0.06) {
+            if(Math.random() < 0.05) {
                 elementsArray.push({
                     type: 'bubble',
                     x: Math.random() * canvas.width,
                     y: canvas.height + 10,
-                    r: Math.random() * 3 + 1,
-                    op: 1,
-                    speed: Math.random() * 0.6 + 0.25
+                    r: Math.random() * 2.5 + 1,
+                    op: 0.9,
+                    speed: Math.random() * 0.5 + 0.2
                 });
             }
 
@@ -717,7 +790,7 @@
                 else if (el.type === 'fish') {
                     el.x += Math.cos(el.angle) * el.speed;
                     el.y += Math.sin(el.angle) * el.speed;
-                    el.tailOscillation += 0.18;
+                    el.tailOscillation += 0.15;
                     
                     if (el.x < -30) el.x = canvas.width + 30;
                     if (el.x > canvas.width + 30) el.x = -30;
@@ -729,17 +802,17 @@
                     ctx.rotate(el.angle);
                     
                     ctx.fillStyle = el.color;
-                    ctx.shadowBlur = 12;
+                    ctx.shadowBlur = 10;
                     ctx.shadowColor = el.color;
                     ctx.beginPath();
-                    ctx.ellipse(0, 0, el.size, el.size / 1.7, 0, 0, Math.PI * 2);
+                    ctx.ellipse(0, 0, el.size, el.size / 1.6, 0, 0, Math.PI * 2);
                     ctx.fill();
                     
-                    const tailWag = Math.sin(el.tailOscillation) * (el.size / 2.2);
+                    const tailWag = Math.sin(el.tailOscillation) * (el.size / 2.5);
                     ctx.beginPath();
                     ctx.moveTo(-el.size + 2, 0);
-                    ctx.lineTo(-el.size - (el.size / 1.4), -el.size / 1.8 + tailWag);
-                    ctx.lineTo(-el.size - (el.size / 1.4), el.size / 1.8 + tailWag);
+                    ctx.lineTo(-el.size - (el.size / 1.3), -el.size / 2 + tailWag);
+                    ctx.lineTo(-el.size - (el.size / 1.3), el.size / 2 + tailWag);
                     ctx.closePath();
                     ctx.fill();
                     
